@@ -1,0 +1,51 @@
+.typography {
+  margin: 0;
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+.label {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.body {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.regular {
+  font-weight: 400;
+}
+
+.medium {
+  font-weight: 500;
+}
+
+.center {
+  text-align: center;
+}
+
+.left {
+  text-align: left;
+}
+
+.right {
+  text-align: right;
+}
+
+.primary {
+  color: var(--color-grey-800);
+}
+
+.secondary {
+  color: var(--color-white);
+}
+
+.warning {
+  color: var(--color-red-500);
+}
+
+.disabled {
+  color: var(--color-grey-500);
+}

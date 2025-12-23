@@ -1,0 +1,99 @@
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+  /* creating a custom design */
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+
+  /* removing default appearance */
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.checkbox {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  appearance: none;
+  outline: none;
+  border: 0;
+  border: 1px solid var(--color-grey-700);
+  border-radius: 4px;
+}
+
+.checkbox:checked {
+  color: var(--color-white);
+  background-color: var(--color-brand-500);
+}
+
+.checkbox:checked::after {
+  display: block;
+
+  /* Fills the entire space... */
+  width: 100%;
+  height: 100%;
+  content: "";
+
+  /* The color of the checkmark */
+  background-color: var(--color-white);
+
+  /* ...but only keep what's inside the checkmark shape */
+  mask: url("icons/yes.svg") no-repeat 50% 50%;
+
+  /* mask: url("icons/yes.svg") no-repeat 50% 50%; */
+}
+
+.checkbox:focus-visible::before {
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--color-brand-100);
+  border-radius: 5px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-100) 20%, transparent);
+}
+
+.checkbox:disabled {
+  border: 1px solid var(--color-grey-300);
+  background-color: var(--color-brand-50);
+}
+
+.checkbox:disabled:checked:after {
+  display: block;
+
+  /* Fills the entire space... */
+  width: 100%;
+  height: 100%;
+  content: "";
+
+  /* The color of the checkmark */
+  background-color: var(--color-grey-500);
+
+  /* ...but only keep what's inside the checkmark shape */
+  mask: url("icons/yes.svg") no-repeat 50% 50%;
+
+  /* mask: url("icons/yes.svg") no-repeat 50% 50%; */
+}
+
+.checkbox:required:invalid {
+  border: 1px solid var(--color-red-500);
+  background-color: var(--color-white);
+}
+
+.checkbox:required:invalid:focus-visible:before {
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--color-red-500);
+  border-radius: 5px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-red-500) 20%, transparent);
+}

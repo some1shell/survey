@@ -1,3 +1,6 @@
+import "../src/styles/global.css";
+import "../src/styles/font.css";
+
 const preview = {
   parameters: {
     actions: { argTypesRegex: "^on[A-Z].*" },

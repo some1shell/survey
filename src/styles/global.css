@@ -1,0 +1,26 @@
+:root {
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --color-brand-100: #3371e6;
+  --color-brand-300: #2e66cf;
+  --color-brand-500: #1c45ed;
+  --color-brand-700: #2b54c3;
+  --color-brand-800: #222832;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-grey-50: #f7f7f8;
+  --color-grey-100: #e7e8ed;
+  --color-grey-300: #c7cdd6;
+  --color-grey-500: #8791a1;
+  --color-grey-700: #697484;
+  --color-grey-800: #49505b;
+  --color-red-50: ;
+  --color-red-100: #fff2f2;
+  --color-red-300: ;
+  --color-red-500: #eb5a68;
+  --color-red-700: ;
+  --primary-btn-bg: var(--color-brand-500);
+  --primary-btn-hover-bg: var(--color-brand-300);
+  --primary-btn-active-bg: var(--color-brand-300);
+  --primary-btn-focus-bg: var(--color-brand-700);
+  --primary-btn-disabled-bg: var(--color-grey-100);
+}

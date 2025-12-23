@@ -16,6 +16,48 @@ const config: StorybookConfig = {
     autodocs: "tag",
   },
   webpackFinal: async (config) => {
+    const isProd = process.env.NODE_ENV === "production";
+    const localIdentName = isProd ? "[hash:base64:6]" : "[path][name]__[local]";
+
+    const ensureCssModuleNaming = (rule: any) => {
+      if (!rule) {
+        return;
+      }
+
+      if (Array.isArray(rule.oneOf)) {
+        rule.oneOf.forEach(ensureCssModuleNaming);
+        return;
+      }
+
+      if (
+        rule.test instanceof RegExp &&
+        rule.test.test("test.module.css") &&
+        Array.isArray(rule.use)
+      ) {
+        rule.use = rule.use.map((useEntry: any) => {
+          if (
+            typeof useEntry === "object" &&
+            useEntry !== null &&
+            typeof useEntry.loader === "string" &&
+            useEntry.loader.includes("css-loader")
+          ) {
+            return {
+              ...useEntry,
+              options: {
+                ...(useEntry.options || {}),
+                modules: {
+                  ...(useEntry.options?.modules || {}),
+                  localIdentName,
+                },
+              },
+            };
+          }
+
+          return useEntry;
+        });
+      }
+    };
+
     if (!config.module) {
       config.module = { rules: [] };
     }
@@ -40,9 +82,11 @@ const config: StorybookConfig = {
       config.resolve = { extensions: [".ts", ".tsx", ".js"] };
     } else {
       config.resolve.extensions = Array.from(
-        new Set([...(config.resolve.extensions || []), ".ts", ".tsx"])
+        new Set([...(config.resolve.extensions || []), ".ts", ".tsx"]),
       );
     }
+
+    config.module.rules?.forEach(ensureCssModuleNaming);
 
     return config;
   },
