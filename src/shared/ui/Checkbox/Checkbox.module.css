@@ -1,7 +1,7 @@
 .checkbox-wrapper {
   display: flex;
-  align-items: center;
   justify-content: flex-start;
+  align-items: center;
 }
 
 .checkbox-wrapper input[type="checkbox"] {
@@ -18,15 +18,15 @@
 
 .checkbox {
   position: relative;
-  box-sizing: border-box;
   display: flex;
-  align-items: center;
   justify-content: flex-start;
-  appearance: none;
-  outline: none;
+  align-items: center;
+  box-sizing: border-box;
   border: 0;
   border: 1px solid var(--color-grey-700);
   border-radius: 4px;
+  outline: none;
+  appearance: none;
 }
 
 .checkbox:checked {
@@ -53,12 +53,12 @@
 
 .checkbox:focus-visible::before {
   position: absolute;
-  inset: -3px;
-  pointer-events: none;
   content: "";
+  pointer-events: none;
   border: 1px solid var(--color-brand-100);
   border-radius: 5px;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-100) 20%, transparent);
+  inset: -3px;
 }
 
 .checkbox:disabled {
@@ -66,7 +66,7 @@
   background-color: var(--color-brand-50);
 }
 
-.checkbox:disabled:checked:after {
+.checkbox:disabled:checked::after {
   display: block;
 
   /* Fills the entire space... */
@@ -88,12 +88,12 @@
   background-color: var(--color-white);
 }
 
-.checkbox:required:invalid:focus-visible:before {
+.checkbox:required:invalid:focus-visible::before {
   position: absolute;
-  inset: -3px;
-  pointer-events: none;
   content: "";
+  pointer-events: none;
   border: 1px solid var(--color-red-500);
   border-radius: 5px;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-red-500) 20%, transparent);
+  inset: -3px;
 }
