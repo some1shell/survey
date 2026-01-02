@@ -1,0 +1,80 @@
+.radio-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.radio-wrapper input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.radio {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  border: 0;
+  border: 1px solid var(--color-grey-700);
+  border-radius: 10px;
+  outline: none;
+  appearance: none;
+}
+
+.radio:checked {
+  color: var(--color-white);
+  background-color: var(--color-brand-500);
+}
+
+.radio:checked::after {
+  display: block;
+  width: 8px;
+  height: 8px;
+  content: "";
+  border-radius: 10px;
+  background-color: var(--color-white);
+}
+
+.radio:focus-visible::before {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  border: 1px solid var(--color-brand-100);
+  border-radius: 5px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-100) 20%, transparent);
+  inset: -3px;
+}
+
+.radio:disabled {
+  border: 1px solid var(--color-grey-300);
+  background-color: var(--color-brand-50);
+}
+
+.radio:disabled:checked::after {
+  display: block;
+  width: 8px;
+  height: 8px;
+  content: "";
+  border-radius: 10px;
+  background-color: var(--color-grey-500);
+}
+
+.radio.invalid {
+  border: 1px solid var(--color-red-500);
+  background-color: var(--color-white);
+}
+
+.radio.invalid:focus-visible::before {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  border: 1px solid var(--color-red-500);
+  border-radius: 5px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-red-500) 20%, transparent);
+  inset: -3px;
+}

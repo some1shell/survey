@@ -7,6 +7,7 @@ import { useEffect } from "react";
 
 type Props = {
   label: string;
+  name: string;
   checked?: boolean;
   disabled?: boolean;
   isInvalid?: boolean;
@@ -16,6 +17,7 @@ type Props = {
 
 export const Checkbox = ({
   label,
+  name,
   checked = false,
   disabled = false,
   isInvalid = false,
@@ -43,6 +45,7 @@ export const Checkbox = ({
   return (
     <div className={cls["checkbox-wrapper"]}>
       <input
+        name={name}
         required={required}
         type="checkbox"
         checked={isChecked}
