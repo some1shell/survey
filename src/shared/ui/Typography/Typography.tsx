@@ -1,11 +1,12 @@
 import { ReactNode } from "react";
 import cls from "./Typography.module.css";
+import { classnames } from "../../libs/classnames";
 
 type Tag = "p" | "span" | "h3";
 type Variant = "body" | "label" | "title";
 type Weight = "regular" | "medium";
 type Align = "left" | "center" | "right";
-type Color = "primary" | "secondary" | "warning" | "disabled";
+type Color = "primary" | "secondary" | "warning" | "disabled" | "optional";
 
 type Props = {
   variant?: Variant;
@@ -30,9 +31,7 @@ export const Typography = ({
 }: Props) => {
   const Tag = DEFAULT_TAG_BY_VARIANT[variant] ?? "span";
 
-  const classes = [cls.typography, cls[weight], cls[align], cls[variant], cls[color]]
-    .filter(Boolean)
-    .join(" ");
+  const classes = classnames(cls.typography, cls[weight], cls[align], cls[variant], cls[color]);
 
   return <Tag className={classes}>{children}</Tag>;
 };

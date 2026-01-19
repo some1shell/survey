@@ -5,12 +5,9 @@
 }
 
 .checkbox-wrapper input[type="checkbox"] {
-  /* creating a custom design */
   width: 18px;
   height: 18px;
   margin-right: 8px;
-
-  /* removing default appearance */
   appearance: none;
   cursor: pointer;
   outline: none;
@@ -36,19 +33,11 @@
 
 .checkbox:checked::after {
   display: block;
-
-  /* Fills the entire space... */
   width: 100%;
   height: 100%;
   content: "";
-
-  /* The color of the checkmark */
   background-color: var(--color-white);
-
-  /* ...but only keep what's inside the checkmark shape */
   mask: url("icons/yes.svg") no-repeat 50% 50%;
-
-  /* mask: url("icons/yes.svg") no-repeat 50% 50%; */
 }
 
 .checkbox:focus-visible::before {
@@ -68,19 +57,11 @@
 
 .checkbox:disabled:checked::after {
   display: block;
-
-  /* Fills the entire space... */
   width: 100%;
   height: 100%;
   content: "";
-
-  /* The color of the checkmark */
   background-color: var(--color-grey-500);
-
-  /* ...but only keep what's inside the checkmark shape */
   mask: url("icons/yes.svg") no-repeat 50% 50%;
-
-  /* mask: url("icons/yes.svg") no-repeat 50% 50%; */
 }
 
 .checkbox:required:invalid {

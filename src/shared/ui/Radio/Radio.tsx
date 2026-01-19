@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import cls from "./Radio.module.css";
 import { ChangeEvent } from "react";
 import { useEffect } from "react";
+import { classnames } from "../../libs/classnames";
 
 type Props = {
   label: string;
@@ -45,9 +46,7 @@ export const Radio = ({
 
   const invalidState = typeof isInvalid === "boolean" ? isInvalid : wasInvalid;
   const showInvalid = required && !isChecked && invalidState;
-  const classes = [cls.radio, isChecked ? cls.checked : "", showInvalid ? cls.invalid : ""]
-    .filter(Boolean)
-    .join(" ");
+  const classes = classnames(cls.radio, isChecked ? cls.checked : "", showInvalid ? cls.invalid : "");
   const colorText = disabled ? "disabled" : showInvalid ? "warning" : "primary";
 
   return (
