@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Radio } from "./Radio";
 
 const meta: Meta<typeof Radio> = {
-  title: "Radio",
+  title: "Shared/Radio",
   component: Radio,
   args: {
     label: "Dedicate this donation",
