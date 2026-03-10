@@ -30,7 +30,7 @@ export const Select = ({
   const [selectedValue, setSelectedValue] = useState(defaultValue || "");
   const [wasInvalid, setWasInvalid] = useState(false);
   const invalidState = typeof isInvalid === "boolean" ? isInvalid : wasInvalid;
-  const showInvalid = required && selectedValue === "" && invalidState;
+  const showInvalid = Boolean(required && selectedValue === "" && invalidState);
 
   const wrapperClasses = classnames(cls.wrapper);
   const selectClasses = classnames(cls.select, showInvalid ? cls.invalid : "");
@@ -43,7 +43,7 @@ export const Select = ({
       setWasInvalid(false);
     }
     onChange(value);
-  }, []);
+  }, [onChange]);
 
   const handleInvalid = useCallback(() => {
     setWasInvalid(true);
