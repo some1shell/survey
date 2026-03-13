@@ -46,7 +46,11 @@ export const Radio = ({
 
   const invalidState = typeof isInvalid === "boolean" ? isInvalid : wasInvalid;
   const showInvalid = required && !isChecked && invalidState;
-  const classes = classnames(cls.radio, isChecked ? cls.checked : "", showInvalid ? cls.invalid : "");
+  const classes = classnames(
+    cls.radio,
+    isChecked ? cls.checked : "",
+    showInvalid ? cls.invalid : "",
+  );
   const colorText = disabled ? "disabled" : showInvalid ? "warning" : "primary";
 
   return (

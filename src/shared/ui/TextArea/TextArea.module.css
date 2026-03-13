@@ -18,19 +18,19 @@
   font-size: 16px;
   font-weight: normal;
   line-height: 1.5;
+  resize: none;
   color: var(--color-grey-800);
   border: 1px solid var(--color-grey-300);
   border-radius: 4px;
   box-shadow: 0 1px 3px 0 var(--color-grey-100);
-  resize: none;
   appearance: none;
 }
 
-.textarea.withOneIcon {
+.textarea.with-one-icon {
   padding-right: 40px;
 }
 
-.textarea.withTwoIcons {
+.textarea.with-two-icons {
   padding-right: 76px;
 }
 
@@ -84,9 +84,9 @@
   width: 20px;
   height: 20px;
   padding: 0;
-  background: transparent url("./icons/close.svg") center / 18px 18px no-repeat;
-  border: 0;
   cursor: pointer;
+  border: 0;
+  background: transparent url("./icons/close.svg") center / 18px 18px no-repeat;
 }
 
 .clear:hover,

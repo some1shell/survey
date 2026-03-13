@@ -36,14 +36,17 @@ export const Select = ({
   const selectClasses = classnames(cls.select, showInvalid ? cls.invalid : "");
   const optionClasses = classnames(cls.option);
 
-  const handleChange = useCallback((e: ChangeEvent<HTMLSelectElement>) => {
-    const value = e.target.value;
-    setSelectedValue(value);
-    if (e.target.validity.valid) {
-      setWasInvalid(false);
-    }
-    onChange(value);
-  }, [onChange]);
+  const handleChange = useCallback(
+    (e: ChangeEvent<HTMLSelectElement>) => {
+      const value = e.target.value;
+      setSelectedValue(value);
+      if (e.target.validity.valid) {
+        setWasInvalid(false);
+      }
+      onChange(value);
+    },
+    [onChange],
+  );
 
   const handleInvalid = useCallback(() => {
     setWasInvalid(true);

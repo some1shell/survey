@@ -27,15 +27,18 @@ export const TextArea = ({
   const [wasInvalid, setWasInvalid] = useState(false);
   const [value, setValue] = useState("");
 
-  const handleChange = useCallback((event: ChangeEvent<HTMLTextAreaElement>) => {
-    const nextValue = event.target.value;
-    setValue(nextValue);
-    if (event.target.validity.valid) {
-      setWasInvalid(false);
-    }
+  const handleChange = useCallback(
+    (event: ChangeEvent<HTMLTextAreaElement>) => {
+      const nextValue = event.target.value;
+      setValue(nextValue);
+      if (event.target.validity.valid) {
+        setWasInvalid(false);
+      }
 
-    onChange?.(nextValue);
-  }, [onChange]);
+      onChange?.(nextValue);
+    },
+    [onChange],
+  );
 
   const handleInvalid = useCallback(() => {
     setWasInvalid(true);
@@ -53,15 +56,13 @@ export const TextArea = ({
   const classes = classnames(
     cls.textarea,
     showInvalid ? cls.invalid : "",
-    iconCount === 1 ? cls.withOneIcon : "",
-    iconCount === 2 ? cls.withTwoIcons : "",
+    iconCount === 1 ? cls["with-one-icon"] : "",
+    iconCount === 2 ? cls["with-two-icons"] : "",
   );
 
   return (
     <div className={cls["textarea-wrapper"]}>
-      <Typography variant="label">
-        {label}
-      </Typography>
+      <Typography variant="label">{label}</Typography>
       <div className={cls.field}>
         <textarea
           name={name}
