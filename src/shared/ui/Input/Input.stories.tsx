@@ -16,7 +16,6 @@ export const Playground: Story = {};
 
 export const Primary: Story = {
   args: {
-    label: "Label",
     disabled: false,
     isInvalid: false,
     name: "input",
@@ -25,7 +24,6 @@ export const Primary: Story = {
 
 export const Invalid: Story = {
   args: {
-    label: "Label",
     name: "input-invalid",
     required: true,
     isInvalid: true,
@@ -34,7 +32,6 @@ export const Invalid: Story = {
 
 export const Disabled: Story = {
   args: {
-    label: "Label",
     name: "input-disabled",
     disabled: true,
   },

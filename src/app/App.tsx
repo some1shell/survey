@@ -9,15 +9,10 @@ export function App() {
 
   return (
     <div className={cls.content}>
-      <Button title="Open" onClick={() => setOpen(true)} name='open' />
+      <Button title="Open" onClick={() => setOpen(true)} name="open" />
       <Typography>Take the survey</Typography>
 
-      {open && (
-        <FormModal
-          onClose={() => setOpen(false)}
-          isOpen={open}
-        />
-      )}
+      {open && <FormModal onClose={() => setOpen(false)} isOpen={open} />}
     </div>
   );
 }

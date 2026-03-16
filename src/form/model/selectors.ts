@@ -1,17 +1,11 @@
 import type { FormState, Question } from "./types";
 
-export function selectVisibleQuestions(
-  questions: Question[],
-  state: FormState,
-): Question[] {
+export function selectVisibleQuestions(questions: Question[], state: FormState): Question[] {
   const start = state.currentPage * state.pageSize;
   return questions.slice(start, start + state.pageSize);
 }
 
-export function selectPageCount(
-  questions: Question[],
-  pageSize: number,
-): number {
+export function selectPageCount(questions: Question[], pageSize: number): number {
   return Math.ceil(questions.length / pageSize);
 }
 

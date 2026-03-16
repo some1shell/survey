@@ -26,13 +26,16 @@ export const Radio = ({
 }: Props) => {
   const [wasInvalid, setWasInvalid] = useState(false);
 
-  const handleChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    const value = event?.target?.checked;
-    if (event.target.validity.valid) {
-      setWasInvalid(false);
-    }
-    onChange?.(value);
-  }, [onChange]);
+  const handleChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const value = event?.target?.checked;
+      if (event.target.validity.valid) {
+        setWasInvalid(false);
+      }
+      onChange?.(value);
+    },
+    [onChange],
+  );
 
   const handleInvalid = useCallback(() => {
     setWasInvalid(true);
@@ -40,11 +43,7 @@ export const Radio = ({
 
   const invalidState = typeof isInvalid === "boolean" ? isInvalid : wasInvalid;
   const showInvalid = required && !checked && invalidState;
-  const classes = classnames(
-    cls.radio,
-    checked ? cls.checked : "",
-    showInvalid ? cls.invalid : "",
-  );
+  const classes = classnames(cls.radio, checked ? cls.checked : "", showInvalid ? cls.invalid : "");
   const colorText = disabled ? "disabled" : showInvalid ? "warning" : "primary";
 
   return (

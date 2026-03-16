@@ -47,23 +47,17 @@ export type FormState = {
 export type FormAction =
   | { type: "OPEN" }
   | { type: "CLOSE" }
-
   | { type: "LOAD_OK"; questions: Question[] }
   | { type: "LOAD_FAIL"; message: string }
-
   | { type: "SET_ANSWER"; id: string; value: AnswerValue }
   | { type: "TOUCH"; id: string }
-
+  | { type: "NEXT" }
   | { type: "PREV" }
-
   | { type: "VALIDATE_NEXT" }
   | { type: "VALIDATE_SUBMIT" }
-
   | { type: "VALIDATION_OK" }
   | { type: "VALIDATION_FAIL"; errors: Errors }
-
   | { type: "SUBMIT_START" }
   | { type: "SUBMIT_OK" }
   | { type: "SUBMIT_FAIL"; message: string }
-
   | { type: "RETRY" };

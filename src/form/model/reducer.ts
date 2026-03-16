@@ -1,4 +1,3 @@
-
 import { initialFormState } from "./state";
 import type { FormAction, FormState } from "./types";
 
@@ -53,6 +52,10 @@ export function formReducer(state: FormState, action: FormAction): FormState {
               ...state.answers,
               [action.id]: action.value,
             },
+            errors: {
+              ...state.errors,
+              [action.id]: null,
+            },
           };
 
         case "TOUCH":
@@ -64,10 +67,33 @@ export function formReducer(state: FormState, action: FormAction): FormState {
             },
           };
 
+        case "NEXT":
+          return {
+            ...state,
+            currentPage: state.currentPage + 1,
+            errors: {},
+          };
+
         case "PREV":
           return {
             ...state,
             currentPage: Math.max(0, state.currentPage - 1),
+          };
+
+        case "VALIDATION_FAIL":
+          return {
+            ...state,
+            errors: {
+              ...state.errors,
+              ...action.errors,
+            },
+          };
+
+        case "SUBMIT_OK":
+          return {
+            ...state,
+            status: "success",
+            errors: {},
           };
 
         case "VALIDATE_NEXT":

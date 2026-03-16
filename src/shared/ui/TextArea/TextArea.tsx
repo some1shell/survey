@@ -1,10 +1,8 @@
 import { ChangeEvent, FocusEvent, useCallback, useEffect, useState } from "react";
-import { Typography } from "../Typography/Typography";
 import cls from "./TextArea.module.css";
 import { classnames } from "../../libs/classnames";
 
 type Props = {
-  label: string;
   name: string;
   disabled?: boolean;
   isInvalid?: boolean;
@@ -17,7 +15,6 @@ type Props = {
 };
 
 export const TextArea = ({
-  label,
   name,
   disabled = false,
   isInvalid,
@@ -48,9 +45,12 @@ export const TextArea = ({
     [onChange],
   );
 
-  const handleBlur = useCallback((event: FocusEvent<HTMLTextAreaElement>) => {
-    onBlur?.(event.target.value);
-  }, [onBlur]);
+  const handleBlur = useCallback(
+    (event: FocusEvent<HTMLTextAreaElement>) => {
+      onBlur?.(event.target.value);
+    },
+    [onBlur],
+  );
 
   const handleInvalid = useCallback(() => {
     setWasInvalid(true);
@@ -76,7 +76,6 @@ export const TextArea = ({
 
   return (
     <div className={cls["textarea-wrapper"]}>
-      <Typography variant="label">{label}</Typography>
       <div className={cls.field}>
         <textarea
           name={name}
@@ -91,18 +90,14 @@ export const TextArea = ({
           onInvalid={handleInvalid}
           aria-invalid={showInvalid}
         />
-        {(showInvalid || showClearButton) && (
-          <div className={cls.icons}>
-            {showInvalid && <span className={cls.mark} aria-hidden="true" />}
-            {showClearButton && (
-              <button
-                type="button"
-                className={cls.clear}
-                onClick={handleClear}
-                aria-label="Clear text"
-              />
-            )}
-          </div>
+        {showInvalid && <span className={cls.mark} aria-hidden="true" />}
+        {showClearButton && (
+          <button
+            type="button"
+            className={cls.clear}
+            onClick={handleClear}
+            aria-label="Clear text"
+          />
         )}
       </div>
     </div>

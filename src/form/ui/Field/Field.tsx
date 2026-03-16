@@ -12,12 +12,15 @@ export const Field = ({ label, required = false, children }: Props) => {
   return (
     <div className={cls.field}>
       <div className={cls.label}>
-        <Typography variant="label">{label} </Typography>
-        {!required && (
-          <Typography variant="label" color="optional">
-            (optional)
-          </Typography>
-        )}
+        <Typography variant="label">
+          {label}
+          {!required && (
+            <Typography variant="label" color="optional">
+              {" "}
+              (optional)
+            </Typography>
+          )}
+        </Typography>
       </div>
       <div className={cls.content}>{children}</div>
     </div>

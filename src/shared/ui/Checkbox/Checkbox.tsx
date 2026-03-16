@@ -36,30 +36,29 @@ export const Checkbox = ({
     }
   }, [checked]);
 
-  const handleChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    const value = event?.target?.checked;
-    setIsChecked(value);
-    if (event.target.validity.valid) {
-      setWasInvalid(false);
-    }
-    onChange?.(value);
-  }, [onChange]);
+  const handleChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const value = event?.target?.checked;
+      setIsChecked(value);
+      if (event.target.validity.valid) {
+        setWasInvalid(false);
+      }
+      onChange?.(value);
+    },
+    [onChange],
+  );
 
   const handleInvalid = useCallback(() => {
     setWasInvalid(true);
   }, []);
 
-  const showInvalid = required && !isChecked && (isInvalid || wasInvalid);
+  const showInvalid = !isChecked && (isInvalid || (required && wasInvalid));
   const classes = classnames(
     cls.checkbox,
     isChecked ? cls.checked : "",
     showInvalid ? cls.invalid : "",
   );
-  const colorText = disabled
-    ? "disabled"
-    : showInvalid
-      ? "warning"
-      : "primary";
+  const colorText = disabled ? "disabled" : showInvalid ? "warning" : "primary";
 
   return (
     <label className={cls["checkbox-wrapper"]}>

@@ -3,10 +3,10 @@ import type { Answers, Errors, Question } from "./types";
 function validateQuestion(question: Question, value: unknown): string | null {
   if (question.type === "multiple-checkbox") {
     if (!Array.isArray(value)) {
-      return question.required ? "Select at least 2 options" : null;
+      return question.required ? "Select at least 1 option" : null;
     }
-    if (question.required && value.length < 2) {
-      return "Select at least 2 options";
+    if (question.required && value.length === 0) {
+      return "Select at least 1 option";
     }
     return null;
   }
@@ -30,10 +30,7 @@ function validateQuestion(question: Question, value: unknown): string | null {
   return "Required";
 }
 
-export function validateQuestions(
-  questions: Question[],
-  answers: Answers,
-): Errors {
+export function validateQuestions(questions: Question[], answers: Answers): Errors {
   const errors: Errors = {};
 
   for (const question of questions) {

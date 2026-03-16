@@ -1,12 +1,10 @@
 import { ChangeEvent, useCallback, useId, useState } from "react";
-import { Typography } from "../Typography/Typography";
 import cls from "./Select.module.css";
 import { classnames } from "../../libs/classnames";
 
 type Props = {
   options: string[];
   name: string;
-  label: string;
   required?: boolean;
   placeholder: string;
   defaultValue: string;
@@ -18,7 +16,6 @@ type Props = {
 export const Select = ({
   options,
   name,
-  label,
   required,
   defaultValue,
   isInvalid,
@@ -33,7 +30,11 @@ export const Select = ({
   const showInvalid = Boolean(required && selectedValue === "" && invalidState);
 
   const wrapperClasses = classnames(cls.wrapper);
-  const selectClasses = classnames(cls.select, showInvalid ? cls.invalid : "");
+  const selectClasses = classnames(
+    cls.select,
+    selectedValue === "" ? cls.placeholder : "",
+    showInvalid ? cls.invalid : "",
+  );
   const optionClasses = classnames(cls.option);
 
   const handleChange = useCallback(
@@ -54,14 +55,6 @@ export const Select = ({
 
   return (
     <div className={wrapperClasses}>
-      <label htmlFor={selectId}>
-        <Typography variant="label">{label} </Typography>
-        {!required && (
-          <Typography variant="label" color="optional">
-            (optional)
-          </Typography>
-        )}
-      </label>
       <select
         id={selectId}
         name={name}
@@ -72,18 +65,13 @@ export const Select = ({
         onInvalid={handleInvalid}
         disabled={disabled}
       >
-        <button>
-          <selectedcontent />
-        </button>
         <option value="" key="placeholder" disabled className={optionClasses}>
-          <Typography variant="label" color="disabled">
-            {placeholder}
-          </Typography>
+          {placeholder}
         </option>
         {options.map((option) => {
           return (
             <option key={option} value={option} className={optionClasses}>
-              <Typography variant="label">{option}</Typography>
+              {option}
             </option>
           );
         })}

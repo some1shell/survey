@@ -3,6 +3,7 @@
   flex-direction: column;
   justify-content: flex-start;
   gap: 8px;
+  height: 96px;
 }
 
 .field {
@@ -64,22 +65,19 @@
     0 0 0 4px color-mix(in srgb, var(--color-red-500) 20%, transparent);
 }
 
-.icons {
+.mark {
   position: absolute;
   top: 10px;
   right: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.mark {
   width: 18px;
   height: 18px;
   background: transparent url("../Input/icons/mark.svg") center / 18px 18px no-repeat;
 }
 
 .clear {
+  position: absolute;
+  top: 9px;
+  right: 12px;
   display: inline-flex;
   width: 20px;
   height: 20px;
@@ -87,6 +85,10 @@
   cursor: pointer;
   border: 0;
   background: transparent url("./icons/close.svg") center / 18px 18px no-repeat;
+}
+
+.mark + .clear {
+  right: 42px;
 }
 
 .clear:hover,

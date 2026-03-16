@@ -21,12 +21,8 @@ export type Question = {
   options?: string[];
 };
 
-export type AnswerValue =
-  | string
-  | string[]
-  | boolean
-  | null;
+export type AnswerValue = string | string[] | boolean | null;
 
-  export type Answers = Record<string, AnswerValue>;
+export type Answers = Record<string, AnswerValue>;
 
-  export type Errors = Record<string, string | null>;
+export type Errors = Record<string, string | null>;

@@ -17,7 +17,6 @@ export const Playground: Story = {
     options: ["primary", "secondary", "other"],
     placeholder: "Placeholder",
     defaultValue: "",
-    label: "Label",
   },
 };
 
@@ -26,7 +25,6 @@ export const Disabled: Story = {
     options: ["primary", "secondary", "other"],
     placeholder: "choose option",
     defaultValue: "",
-    label: "Label",
     disabled: true,
   },
 };
@@ -36,7 +34,6 @@ export const Invalid: Story = {
     options: ["primary", "secondary", "other"],
     placeholder: "choose option",
     defaultValue: "",
-    label: "Label",
     required: true,
     isInvalid: true,
   },

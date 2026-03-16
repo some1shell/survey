@@ -16,7 +16,6 @@ export const Playground: Story = {};
 
 export const Primary: Story = {
   args: {
-    label: "Label",
     name: "textarea",
     placeholder: "Type your message",
     disabled: false,
@@ -26,7 +25,6 @@ export const Primary: Story = {
 
 export const Invalid: Story = {
   args: {
-    label: "Label",
     name: "textarea-invalid",
     required: true,
     isInvalid: true,
@@ -36,7 +34,6 @@ export const Invalid: Story = {
 
 export const Disabled: Story = {
   args: {
-    label: "Label",
     name: "textarea-disabled",
     disabled: true,
     placeholder: "Type your message",
