@@ -14,6 +14,10 @@
   appearance: none;
 }
 
+.stretch {
+  width: 100%;
+}
+
 .primary {
   background-color: var(--color-brand-500);
 }

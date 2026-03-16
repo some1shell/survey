@@ -1,9 +1,8 @@
-import { useState } from "react";
 import { Typography } from "../Typography/Typography";
 import { useCallback } from "react";
 import cls from "./Radio.module.css";
 import { ChangeEvent } from "react";
-import { useEffect } from "react";
+import { useState } from "react";
 import { classnames } from "../../libs/classnames";
 
 type Props = {
@@ -25,30 +24,25 @@ export const Radio = ({
   required = false,
   onChange,
 }: Props) => {
-  const defaultState = checked ? checked : false;
-  const [isChecked, setIsChecked] = useState(defaultState);
   const [wasInvalid, setWasInvalid] = useState(false);
-
-  useEffect(() => setIsChecked(checked), [checked]);
 
   const handleChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
     const value = event?.target?.checked;
-    setIsChecked(value);
     if (event.target.validity.valid) {
       setWasInvalid(false);
     }
     onChange?.(value);
-  }, []);
+  }, [onChange]);
 
   const handleInvalid = useCallback(() => {
     setWasInvalid(true);
   }, []);
 
   const invalidState = typeof isInvalid === "boolean" ? isInvalid : wasInvalid;
-  const showInvalid = required && !isChecked && invalidState;
+  const showInvalid = required && !checked && invalidState;
   const classes = classnames(
     cls.radio,
-    isChecked ? cls.checked : "",
+    checked ? cls.checked : "",
     showInvalid ? cls.invalid : "",
   );
   const colorText = disabled ? "disabled" : showInvalid ? "warning" : "primary";
@@ -59,7 +53,7 @@ export const Radio = ({
         name={name}
         required={required}
         type="radio"
-        checked={isChecked}
+        checked={checked}
         className={classes}
         disabled={disabled}
         onChange={handleChange}

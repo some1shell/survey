@@ -2,6 +2,7 @@ import { FC } from "react";
 import cls from "./Button.module.css";
 import { useCallback } from "react";
 import { Typography } from "../Typography/Typography";
+import { classnames } from "../../libs/classnames";
 
 type Props = {
   title: string;
@@ -9,14 +10,22 @@ type Props = {
   onClick: () => void;
   disable?: boolean;
   type?: "primary" | "secondary";
+  stretch?: boolean;
 };
 
-export const Button: FC<Props> = ({ title, name, onClick, disable = false, type = "primary" }) => {
+export const Button: FC<Props> = ({
+  title,
+  name,
+  onClick,
+  disable = false,
+  type = "primary",
+  stretch = false,
+}) => {
   const handleClick = useCallback(() => {
     onClick();
-  }, []);
+  }, [onClick]);
 
-  const classes = [cls.button, cls[type]].filter(Boolean).join(" ");
+  const classes = classnames(cls.button, cls[type], stretch ? cls.stretch : "");
   const colorText = disable ? "disabled" : type === "primary" ? "secondary" : "primary";
 
   return (

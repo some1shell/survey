@@ -1,5 +1,23 @@
-import styles from "./App.module.css";
+import { useState } from "react";
+import { FormModal } from "../form/ui/FormModal/FormModal";
+import { Button } from "../shared/ui/Button/Button";
+import { Typography } from "../shared/ui/Typography/Typography";
+import cls from "./App.module.css";
 
-export const App = () => {
-  return <h1 className={styles.title}>Hello World</h1>;
-};
+export function App() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className={cls.content}>
+      <Button title="Open" onClick={() => setOpen(true)} name='open' />
+      <Typography>Take the survey</Typography>
+
+      {open && (
+        <FormModal
+          onClose={() => setOpen(false)}
+          isOpen={open}
+        />
+      )}
+    </div>
+  );
+}

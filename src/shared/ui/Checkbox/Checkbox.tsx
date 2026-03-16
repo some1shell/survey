@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Typography } from "../Typography/Typography";
 import { useCallback } from "react";
 import cls from "./Checkbox.module.css";
 import { ChangeEvent } from "react";
 import { useEffect } from "react";
+import { classnames } from "../../libs/classnames";
 
 type Props = {
   label: string;
@@ -26,24 +27,42 @@ export const Checkbox = ({
 }: Props) => {
   const defaultState = checked ? checked : false;
   const [isChecked, setIsChecked] = useState(defaultState);
+  const [wasInvalid, setWasInvalid] = useState(false);
 
-  useEffect(() => setIsChecked(checked), [checked]);
+  useEffect(() => {
+    setIsChecked(checked);
+    if (checked) {
+      setWasInvalid(false);
+    }
+  }, [checked]);
 
   const handleChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
     const value = event?.target?.checked;
     setIsChecked(value);
+    if (event.target.validity.valid) {
+      setWasInvalid(false);
+    }
     onChange?.(value);
+  }, [onChange]);
+
+  const handleInvalid = useCallback(() => {
+    setWasInvalid(true);
   }, []);
 
-  const classes = [cls.checkbox, isChecked ? cls.checked : ""].filter(Boolean).join(" ");
+  const showInvalid = required && !isChecked && (isInvalid || wasInvalid);
+  const classes = classnames(
+    cls.checkbox,
+    isChecked ? cls.checked : "",
+    showInvalid ? cls.invalid : "",
+  );
   const colorText = disabled
     ? "disabled"
-    : isInvalid && required && !isChecked
+    : showInvalid
       ? "warning"
       : "primary";
 
   return (
-    <div className={cls["checkbox-wrapper"]}>
+    <label className={cls["checkbox-wrapper"]}>
       <input
         name={name}
         required={required}
@@ -52,11 +71,12 @@ export const Checkbox = ({
         className={classes}
         disabled={disabled}
         onChange={handleChange}
+        onInvalid={handleInvalid}
         aria-invalid={isInvalid}
       />
       <Typography variant="label" color={colorText}>
         {label}
       </Typography>
-    </div>
+    </label>
   );
 };
