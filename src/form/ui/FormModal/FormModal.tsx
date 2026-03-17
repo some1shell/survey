@@ -22,9 +22,31 @@ export const FormModal = ({ onClose, isOpen }: Props) => {
   const visibleQuestions = selectVisibleQuestions(state.questions, state);
   const isLastPage = selectIsLastPage(state);
 
+  const hasStartedForm = Object.values(state.answers).some((answer) => {
+    if (typeof answer === "string") {
+      return answer.trim() !== "";
+    }
+
+    if (Array.isArray(answer)) {
+      return answer.length > 0;
+    }
+
+    return answer === true;
+  });
+
   const handleClose = useCallback(() => {
+    if (state.status === "ready" && hasStartedForm) {
+      const shouldClose = window.confirm(
+        "You have unsaved answers. Are you sure you want to close the form?",
+      );
+
+      if (!shouldClose) {
+        return;
+      }
+    }
+
     onClose();
-  }, [onClose]);
+  }, [hasStartedForm, onClose, state.status]);
 
   const handleAnswerChange = useCallback((id: string, value: AnswerValue) => {
     dispatch({
@@ -87,7 +109,7 @@ export const FormModal = ({ onClose, isOpen }: Props) => {
     return (
       <div>
         Error loading form
-        <button onClick={onClose}>Close</button>
+        <button onClick={handleClose}>Close</button>
       </div>
     );
   }
