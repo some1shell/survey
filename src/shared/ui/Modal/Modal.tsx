@@ -1,4 +1,4 @@
-import { MouseEvent, ReactNode, useCallback } from "react";
+import { MouseEvent, ReactNode, useCallback, useEffect } from "react";
 import cls from "./Modal.module.css";
 
 type Props = {
@@ -13,6 +13,24 @@ export const Modal = ({ isOpen, header, content, button, onClose }: Props) => {
   const handleOverlayClick = useCallback(() => {
     onClose();
   }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   const handleContentClick = useCallback((event: MouseEvent<HTMLDivElement>) => {
     event.stopPropagation();
