@@ -19,6 +19,8 @@
   --color-red-300: ;
   --color-red-500: #eb5a68;
   --color-red-700: ;
+  --color-green-100: #cff6e8;
+  --color-green-300: #00c07b;
   --primary-btn-bg: var(--color-brand-500);
   --primary-btn-hover-bg: var(--color-brand-300);
   --primary-btn-active-bg: var(--color-brand-300);

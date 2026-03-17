@@ -2,8 +2,15 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  height: 60px;
+}
+
+.white {
+  background-color: var(--color-white);
   border-bottom: 1px solid var(--color-grey-400);
+}
+
+.green {
+  background-color: var(--color-green-100);
 }
 
 .top {
@@ -44,12 +51,15 @@
   text-align: center;
 }
 
-/* .heading h3 {
-  line-height: 20px;
-  padding-top: 1px;
-} */
-
 .placeholder {
   width: 24px;
   height: 24px;
+}
+
+.sizeS {
+  height: 40px;
+}
+
+.sizeM {
+  height: 60px;
 }

@@ -95,13 +95,35 @@ export const FormModal = ({ onClose, isOpen }: Props) => {
   if (state.status === "success") {
     return (
       <Modal
-        header={<Typography variant="title">Survey submitted</Typography>}
+        header={
+          <Header
+            title="Successful"
+            canGoBack={false}
+            size="S"
+            backgroundColor="green"
+            textWeight="regular"
+          />
+        }
         content={
           <div className={cls.success}>
-            <Typography>Thank you for completing the survey.</Typography>
+            <div className={cls.iconWrapper}>
+              <div className={cls.icon}></div>
+            </div>
+            <Typography weight="medium" variant="header" align="center">
+              Thanks for the info!
+            </Typography>
+            <Typography>This information is very important to us.</Typography>
           </div>
         }
-        button={<Button name="success-close" title="Close" onClick={handleClose} stretch />}
+        button={
+          <Button
+            type="secondary"
+            name="success-close"
+            title="Close"
+            onClick={handleClose}
+            stretch
+          />
+        }
         isOpen={isOpen}
         onClose={handleClose}
       />
@@ -114,7 +136,9 @@ export const FormModal = ({ onClose, isOpen }: Props) => {
 
   return (
     <Modal
-      header={<Header canGoBack={state.currentPage > 0} onBack={handlePrev} />}
+      header={
+        <Header title="Fill in the form" canGoBack={state.currentPage > 0} onBack={handlePrev} />
+      }
       content={
         <div key={state.currentPage} className={cls.content}>
           {visibleQuestions.map((question) => (

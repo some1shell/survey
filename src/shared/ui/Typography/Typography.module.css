@@ -19,6 +19,11 @@
   line-height: 1.25;
 }
 
+.header {
+  font-size: 22px;
+  line-height: 1.45;
+}
+
 .regular {
   font-weight: normal;
 }

@@ -8,6 +8,27 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 160px;
   text-align: center;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 24px;
+  flex: 1;
+}
+
+.iconWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  background-color: var(--color-green-300);
+  border-radius: 64px;
+  margin-bottom: 8px;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  color: var(--color-white);
+  background-image: url("./icons/check.svg");
 }
