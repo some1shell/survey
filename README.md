@@ -94,12 +94,12 @@ ui/ - общие ui-компоненты (примитивы)
 # Запуск проекта
 
 pnpm dev - запуск в режиме разработки
-pnm build - сборка для прода
-pnm start - запуск сборки для проду
-pnm typecheck - проверка типов ts
-pnm format - форматирование с помощью prettier
-pnm lint - ошибки линтера (eslint)
-pnm storybook - запуск сторибука
-pnm build-storybook - сборка сторибука
+pnpm build - сборка для прода
+pnpm start - запуск сборки для проду
+pnpm typecheck - проверка типов ts
+pnpm format - форматирование с помощью prettier
+pnpm lint - ошибки линтера (eslint)
+pnpm storybook - запуск сторибука
+pnpm build-storybook - сборка сторибука
 
 Чтобы собрать и запустить проект в режиме продакшена, достаточно выполнить команды pnpm build и pnpm start
